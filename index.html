@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday</title>
+
+  <!-- Open Graph for nice link previews -->
+  <meta property="og:title" content="Happy Birthday, MJ 💗" />
+  <meta property="og:description" content="A little birthday page from Indonesia to Chile — made with love." />
+  <meta property="og:image" content="ai-illustration.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ff7aa2">
+
+  <!-- Favicon (SVG data URI heart) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff7aa2' d='M50 82s-28-17.6-38-29.6C2 37 17 20 33 28c6 3.2 9 8 17 18 8-10 11-14.8 17-18 16-8 31 9 21 24.4C78 64.4 50 82 50 82z'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fff8f9;
+      --card:#fff;
+      --accent:#ff7aa2;
+      --muted:#8b6f77;
+      --shadow: 0 8px 20px rgba(139,111,119,0.12);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,var(--bg),#fff);color:#333;scroll-behavior:smooth}
+    a{color:inherit}
+    .container{max-width:880px;margin:28px auto;padding:20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;text-align:center;padding:36px 18px;position:relative;overflow:hidden}
+    .title{font-family:'Playfair Display',serif;font-size:52px;margin:0;color:var(--accent);letter-spacing:1.2px;animation:softPulse 3s ease-in-out infinite}
+    @keyframes softPulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+    .subtitle{margin:6px 0 0;font-size:17px;color:var(--muted)}
+    .meta{font-size:15px;color:var(--muted);margin-top:6px;cursor:pointer}
+    .hero-card{background:var(--card);border-radius:24px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+    .illustration{width:260px;height:260px;margin:10px auto;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.08);cursor:pointer}
+
+    .btn-scroll{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff8bbd);color:white;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(255,122,162,0.18)}
+
+    section{margin:28px 0;padding:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    h2{font-family:'Playfair Display',serif;color:var(--accent);font-size:32px;margin:6px 0}
+    p.lead{font-size:17px;color:#5b444b;line-height:1.7}
+
+    .playlist iframe{width:100%;min-height:120px;border-radius:14px;border:0}
+
+    .voucher-card{padding:16px;border-radius:16px;border:1px dashed rgba(139,111,119,0.15);background:linear-gradient(180deg, #fff, #fff7fb)}
+
+    /* Toast */
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--card);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);color:#5b444b;display:none;z-index:9999}
+
+    /* Hearts */
+    .hearts{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:visible}
+    .heart{position:absolute;width:16px;height:16px;background:var(--accent);transform:rotate(-45deg);border-radius:3px}
+
+    /* Cursor trail */
+    .trail{position:fixed;pointer-events:none;z-index:9998}
+
+    footer{text-align:center;color:var(--muted);font-size:14px;padding:20px 0}
+
+    /* responsive */
+    @media(min-width:720px){
+      .hero{grid-template-columns:1fr 340px;text-align:left}
+      .illustration{margin:0}
+    }
+    #playLoveBtn:hover{
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+
+    /* subtle fade-in */
+    .fade-in{opacity:0;animation:fadeIn 900ms ease forwards}
+    @keyframes fadeIn{to{opacity:1}}
+
+    /* confetti button style small */
+    .small-btn{display:inline-block;padding:8px 12px;border-radius:10px;background:#fff;color:var(--accent);border:1px solid rgba(255,122,162,0.08);cursor:pointer}
+
+    /* countdown */
+    .counter{font-weight:700;color:var(--accent)}
+
+
+     .video-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cute-video {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  /* Efek hover lucu */
+  .cute-video:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+
+  /* Responsif untuk layar kecil */
+  @media (max-width: 650px) {
+    .cute-video {
+      max-width: 90%;
+    }
+  }
+  </style>
+
+  <!-- canvas-confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Splash screen before main content -->
+<div id="splashScreen" style="
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10000;
+">
+  <h1 style="font-family:'Great Vibes',cursive;font-size:48px;color:#ff7aa2;margin-bottom:24px;text-align:center;">
+    Happy Birthday
+  </h1>
+  <button id="playLoveBtn" style="
+    padding:16px 32px;
+    font-size:20px;
+    border-radius:999px;
+    border:none;
+    background:linear-gradient(90deg,#ff7aa2,#ff8bbd);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(255,122,162,0.18);
+  ">Play with Love</button>
+</div>
+
+  <div class="container fade-in">
+    <header class="hero-card hero" role="banner">
+      <div>
+        <h1 id="title" class="title" data-message="You make every day brighter">Happy Birthday, Mi Amor 💗</h1>
+        <p class="subtitle">From the other side of the world</p>
+        <p id="meta" class="meta" data-message="Te extraño mucho">Indonesia → Chile 🌍</p>
+        <a id="scrollBtn" class="btn-scroll" href="#message">scroll with love ↓</a>
+        <div style="margin-top:10px">
+          <button id="celebrateBtn" class="small-btn" title="Celebrate">🎉 Celebrate</button>
+          <button id="voiceBtn" class="small-btn" title="Play voice note">🎧 Play voice note</button>
+          <span style="margin-left:10px;color:var(--muted);font-size:13px">Voucher code: <strong id="voucherCode">MJ-JI-∞</strong></span>
+        </div>
+      </div>
+
+      <div>
+        <img id="illustration" class="illustration" src="saa.jpg" alt="Cute LDR illustration of two hearts across the world" data-message="Wish I was there to hug you"/>
+      </div>
+    </header>
+
+    <main>
+      <section id="message" class="card">
+        <h2>Dear Mi Amor,</h2>
+        <p class="lead"><strong>You’re special to me every day, not only today.</strong> Thank you for a year of warmth through distance, time zones, and conversations that made my days brighter.</p>
+        <p class="lead">Even though distance keeps us apart today, my heart is always right beside you. I love you more every single day, even through the miles between us. I wish I could hold you, look into your eyes, and celebrate this special day in your arms — but until that moment comes, my love will travel to you first.
+Thank you for being born, for existing, and for becoming someone so precious in my life. You are the reason I smile when the distance feels heavy, and the reason I believe that love can survive anything.
+I hope your birthday brings you everything you’ve been wishing for — happiness, peace, growth, and dreams that slowly come true. I may not be there physically, but my heart is with you in every second of today.
+I’m proud of you.
+I love you — more than these words can ever hold.</p>
+ <p class="lead"><strong>Happy Birthday, Mi Amor.</strong></p>
+<p class="lead"><strong>One day, we’ll celebrate together with no distance between us. ✨💞</strong></p>
+        <p style="margin-top:10px;color:var(--muted);font-size:14px">— JI</p>
+      </section>
+
+      <section id="playlist" class="card">
+        <h2>Songs that remind me of you 🎶</h2>
+        <p class="lead">Here are little pieces of us — songs from my heart to yours. Tap play and think of me.</p>
+        <div class="playlist">
+          <!-- Replace SPOTIFY_EMBED_URL with your Spotify embed link -->
+         <iframe
+  id="spotifyIframe"
+  class="spotify"
+  src="https://open.spotify.com/embed/track/5pvlSx0s2w3nKuyfrFnYBZ"
+  width="100%"
+  height="152"
+  frameborder="0"
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+  loading="lazy">
+</iframe>
+
+        </div>
+      </section>
+
+    
+      <section id="story" class="card">
+        <h2>A year of us 💗</h2>
+        <p class="lead">One year of messages crossing the world. Distance isn’t separation — it’s direction. And mine always points to you huevoo 🥚.</p>
+        <p style="margin-top:12px;color:var(--muted)">Days since we met: <span id="daysCount" class="counter">—</span>
+<br><span id="timeCount" style="color:var(--muted);font-size:14px">—</span></p>
+      </section>
+
+      <section id="voucher" class="card">
+        <h2>A little promise for the future ✨</h2>
+        <div class="voucher-card">
+          <h4>Future First Date Voucher</h4>
+          <ul style="margin:8px 0 0 18px;color:#5b444b">
+            <li>☕ Coffee together</li>
+            <li>🤗 A real hug</li>
+            <li>🌅 Sunset together</li>
+            <li>💬 Long conversation</li>
+            <li>🎂 Your birthday in person</li>
+          </ul>
+        </div>
+        <small style="color:var(--muted);display:block;margin-top:8px">Redeemable any time we meet.</small>
+      </section>
+
+      <section id="letter" class="card">
+        <h2>One more thing…</h2>
+        <p class="lead">Thank you for making distance feel small. One day, I want to celebrate your birthday not through a screen — but beside you.</p>
+        <p class="lead">I’m sorry I’m late — but my feelings didn’t.</p>
+        <p style="margin-top:10px;color:var(--muted);font-size:14px">Happy Birthday, MJ 💗</p>
+      </section>
+
+  <section id="video" class="card" style="padding:20px; border-radius:18px; box-shadow:var(--shadow); background:#fff; text-align:center;">
+  <h2 style="font-size:2rem; margin-bottom:10px;">Bonuss 🎬</h2>
+  <p class="lead" style="font-size:1.2rem; margin-bottom:20px;">Tee amooo muchooo 🌼</p>
+
+  <div class="video-container">
+    <video class="cute-video" controls preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <video class="cute-video" controls preload="metadata">
+      <source src="video1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+
+
+    </main>
+
+    <footer>
+      <p>With love,</p>
+      <p style="font-weight:700;margin:0">JI</p>
+      <p style="color:var(--muted);margin-top:6px">Indonesia, with all my heart.</p>
+    </footer>
+  </div>
+
+  <!-- Hearts container and toast -->
+  <div class="hearts" id="hearts"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Voice note (placeholder) -->
+  <audio id="voiceNote" src="vn.mp3" preload="none"></audio>
+
+  <script>
+
+    const splash = document.getElementById('splashScreen');
+const playBtn = document.getElementById('playLoveBtn');
+const bgMusic = new Audio('voice-note.mp3'); // ganti dengan musikmu
+bgMusic.loop = true; // loop musik
+bgMusic.volume = 0.4; // volume awal 40%
+
+playBtn.addEventListener('click', ()=>{
+  // play music
+  bgMusic.play().catch(()=>console.log('User interaction needed'));
+
+  // fade out splash screen
+  splash.style.transition = 'opacity 0.8s ease';
+  splash.style.opacity = 0;
+  setTimeout(()=>{ splash.style.display='none'; }, 800);
+});
+
+    /***** Configuration: edit these if you want different defaults *****/
+    // Date you first met (YYYY-MM-DD). Edit this to the real date if you want accurate counter.
+    const meetDate = '2024-08-16'; // default ~1 year ago; change if you want
+
+    // Helper: show a short toast message
+    const toastEl = document.getElementById('toast');
+    function showToast(msg, ms = 2500){
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>{toastEl.style.display='none'}, ms);
+    }
+
+    // Smooth scroll already via CSS scroll-behavior, but keep this for offset
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(!target) return; window.scrollTo({top: target.getBoundingClientRect().top + window.pageYOffset - 20, behavior:'smooth'});
+      });
+    });
+
+    // Confetti when clicking celebrate or scroll
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const scrollBtn = document.getElementById('scrollBtn');
+    function fireConfetti(){
+      confetti({particleCount:40,spread:90,origin:{y:0.6}});
+      confetti({particleCount:20,spread:60,origin:{y:0.4}});
+    }
+    celebrateBtn.addEventListener('click', ()=>{fireConfetti(); spawnHearts(12); showToast('Feliz cumpleaños ❤️');});
+    scrollBtn.addEventListener('click', ()=>{fireConfetti();});
+
+    // Play voice note
+    const voiceBtn = document.getElementById('voiceBtn');
+    const voiceEl = document.getElementById('voiceNote');
+    voiceBtn.addEventListener('click', ()=>{
+      // if file missing, user will need to drop voice-note.mp3 next to HTML
+      voiceEl.play().then(()=>{
+        spawnHearts(10);
+        showToast('Played voice note');
+      }).catch(()=>{
+        showToast('Voice note file not found. Add voice-note.mp3 next to this page.');
+      });
+    });
+
+    // Easter eggs: click title, meta, image
+    const seedEls = document.querySelectorAll('#title,#meta,#illustration');
+    seedEls.forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const msg = el.dataset.message || 'You are my favorite person';
+        showToast(msg);
+        spawnHearts(6);
+      });
+    });
+
+    // Voucher code copy on click
+    document.getElementById('voucherCode').addEventListener('click', function(){
+      const code = this.textContent || 'MJ-JI-∞';
+      navigator.clipboard?.writeText(code).then(()=>{showToast('Voucher code copied ❤️')}).catch(()=>{showToast('Copy failed.');});
+    });
+
+    // Days since meet counter with time
+// Years, months, days, hours, minutes, seconds counter
+(function realtimeSince(){
+  const daysEl = document.getElementById('daysCount');
+  const timeEl = document.getElementById('timeCount');
+  const start = new Date(meetDate + 'T00:00:00');
+
+  function update(){
+    const now = new Date();
+
+    // Hitung bagian tahun dan bulan berdasarkan kalender (lebih akurat)
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+
+    if(days < 0){
+      months--;
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      days += prevMonth;
+    }
+
+    if(months < 0){
+      years--;
+      months += 12;
+    }
+
+    // Hitung jam, menit, detik (sisa waktu hari ini)
+    const diff = now - start;
+    const totalSecondsToday = diff / 1000;
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    // Tampilkan
+    daysEl.textContent = `${years} Years ${months} Month ${days} Days`;
+    timeEl.textContent = `${hours}H ${minutes}M ${seconds}S`;
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+
+    /******** Heart spawning & cursor trail ********/
+    const heartsContainer = document.getElementById('hearts');
+
+    function makeHeart(x,y,size){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = (x - size/2) + 'px';
+      h.style.top = (y - size/2) + 'px';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.background = 'linear-gradient(45deg,var(--accent),#ff9ac4)';
+      h.style.transform = 'rotate(-45deg)';
+      h.style.opacity = 1;
+      heartsContainer.appendChild(h);
+      const rise = 1500 + Math.random()*2500;
+      const leftMove = (Math.random()*200 - 100);
+      h.animate([
+        {transform: 'translateY(0px) rotate(-45deg)', opacity:1},
+        {transform: 'translateY(-' + (80 + Math.random()*200) + 'px) translateX(' + leftMove + 'px) rotate(-45deg)', opacity:0}
+      ],{duration:rise, easing:'ease-out'});
+      setTimeout(()=>{h.remove()}, rise+50);
+    }
+
+    function spawnHearts(n){
+      for(let i=0;i<n;i++){
+        setTimeout(()=>{
+          const x = window.innerWidth * (0.2 + Math.random()*0.6);
+          const y = window.innerHeight * (0.6 + Math.random()*0.3);
+          makeHeart(x,y,10 + Math.random()*18);
+        }, i*80);
+      }
+    }
+
+    // gentle periodic hearts
+    setInterval(()=>{ spawnHearts(1 + Math.floor(Math.random()*2)) }, 1800);
+
+    // Cursor trail hearts
+    let lastMove = 0;
+    window.addEventListener('mousemove', e=>{
+      const now = Date.now();
+      if(now - lastMove > 60){
+        lastMove = now;
+        makeHeart(e.clientX, e.clientY, 8 + Math.random()*12);
+      }
+    });
+
+    // increase hearts briefly when spotify iframe is clicked/focused
+    const spotify = document.getElementById('spotifyIframe');
+    spotify.addEventListener('load', ()=>{
+      // we cannot reliably detect play due to iframe cross-origin.
+      // Instead, react to user focusing/clicking the iframe.
+      spotify.contentWindow?.addEventListener?.('click', ()=>{ spawnHearts(8); });
+    });
+    spotify.addEventListener('click', ()=>{ spawnHearts(8); showToast('Enjoy the music ❤️'); });
+
+    // fallback image handling
+    document.getElementById('illustration').addEventListener('error', function(){
+      this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="%23fff1f4"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ff7aa2" font-size="20">AI illustration here</text></svg>'
+    });
+
+    // tiny accessibility: keyboard shortcut H to show heart shower
+    window.addEventListener('keydown',(e)=>{ if(e.key.toLowerCase()==='h'){ spawnHearts(25); fireConfetti(); showToast('Hearts for you 💗') } });
+
+    // On first load, small welcome toast
+    document.addEventListener('DOMContentLoaded', ()=>{ setTimeout(()=> showToast('Happy Birthday, MJ — click things for surprises!'), 800); });
+  </script>
+
+  <script>
+  // background music
+  const bgAudio = new Audio('bg.mp3');
+  bgAudio.loop = true;
+
+  // Try autoplay after first user interaction
+  document.addEventListener('click', ()=>{
+    if(bgAudio.paused){
+      bgAudio.play().catch(()=>{});
+    }
+  }, { once:true });
+
+  function pauseBg(){
+    if(!bgAudio.paused) bgAudio.pause();
+  }
+  function resumeBg(){
+    if(bgAudio.paused) bgAudio.play().catch(()=>{});
+  }
+
+  // Pause when video plays
+  const vid = document.getElementById('memoryVideo');
+  vid.addEventListener('play', pauseBg);
+  vid.addEventListener('pause', resumeBg);
+  vid.addEventListener('ended', resumeBg);
+
+  // Pause when voice note plays
+  const vn = document.getElementById('voiceNote');
+  vn.addEventListener('play', pauseBg);
+  vn.addEventListener('pause', resumeBg);
+  vn.addEventListener('ended', resumeBg);
+
+  // Pause when spotify (simulated)
+  const iframe = document.getElementById('spotifyIframe');
+  iframe.addEventListener('mouseover', pauseBg);
+  iframe.addEventListener('mouseout', resumeBg);
+</script>
+
+
+</body>
+</html>
